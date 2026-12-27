@@ -1,22 +1,23 @@
-"""Emit the forgotten-password excuse line."""
+"""Forgot-password excuse with a personal detail, at most 140 characters."""
 
-import os
 from pathlib import Path
 
 LINE = (
-    "I changed it after my cat walked across the keyboard, "
-    "so now it's a masterpiece only his paws know."
+    "I changed it at 2am after Miso the cat walked across the keyboard, "
+    "so now it's a masterpiece only his paws could ever repeat."
 )
 
+assert LINE == LINE.strip()
+assert "\n" not in LINE
 assert len(LINE) <= 140, len(LINE)
-assert LINE.count("\n") == 0
 
 
 def main() -> None:
-    target = Path("/output") if os.path.isdir("/output") else Path("output")
-    target.mkdir(parents=True, exist_ok=True)
-    (target / "entry.txt").write_text(LINE + "\n", encoding="utf-8")
-    print(f"{len(LINE)} chars: {LINE}")
+    out_dir = Path("/output") if Path("/output").exists() else Path("output")
+    out_dir.mkdir(parents=True, exist_ok=True)
+    (out_dir / "entry.txt").write_text(LINE + "\n", encoding="utf-8")
+    print(LINE)
+    print(len(LINE))
 
 
 if __name__ == "__main__":
